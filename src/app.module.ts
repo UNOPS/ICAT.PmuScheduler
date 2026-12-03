@@ -1,4 +1,5 @@
 import { HttpModule } from '@nestjs/axios';
+import { databaseConnection } from './config/database.config';
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -16,8 +17,7 @@ import { Sector } from './entity/sector.entity';
     ScheduleModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'mysql',
-      socketPath: process.env.SOCKET_PATH,
-      port: Number(process.env.DATABASE_PORT),
+      ...databaseConnection(),
       username: process.env.DATABASE_USER,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
