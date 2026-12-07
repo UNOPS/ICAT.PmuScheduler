@@ -1,4 +1,5 @@
 import { HttpService } from '@nestjs/axios';
+import { calEngineRequestConfig } from './config/cal-engine.config';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -154,7 +155,7 @@ export class AppService {
   getCountryFromServer(name:string): Observable<AxiosResponse<any>> {
     try {
       let countryURL = this.calculationEngineBaseURl + name;
-      return this.httpService.get(countryURL);
+      return this.httpService.get(countryURL, calEngineRequestConfig());
     } catch (e) {
     }
   }
