@@ -1,4 +1,6 @@
 import { HttpModule } from '@nestjs/axios';
+import { APP_FILTER } from '@nestjs/core';
+import { AllExceptionsFilter } from './shared/all-exceptions.filter';
 import { databaseConnection } from './config/database.config';
 import { Module } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -42,6 +44,6 @@ import { Sector } from './entity/sector.entity';
     HttpModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }, AppService],
 })
 export class AppModule {}
