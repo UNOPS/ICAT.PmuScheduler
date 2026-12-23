@@ -28,12 +28,13 @@
     "@nestjs/schedule": "^1.0.2",
     "@nestjs/swagger": "^5.2.0",
     "@nestjs/typeorm": "^8.0.3",
-    "axios": "^0.26.1",
-    "dotenv":"16.3.1",
+    "axios": "^0.36.0",
+    "dotenv": "16.3.1",
     "mysql": "^2.18.1",
     "reflect-metadata": "^0.1.13",
     "rimraf": "^3.0.2",
-    "rxjs": "^7.2.0"
+    "rxjs": "^7.2.0",
+    "typeorm": "^0.3.31"
   },
   "devDependencies": {
     "@nestjs/cli": "^8.0.0",
@@ -75,5 +76,25 @@
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
+  },
+  "overrides": {
+    "@nestjs/platform-express": {
+      "express": "^4.22.3",
+      "multer": "^2.5.0",
+      "body-parser": "^1.20.9"
+    },
+    "@nestjs/core": {
+      "path-to-regexp": "^3.3.0"
+    },
+    "@nestjs/swagger": {
+      "path-to-regexp": "^3.3.0"
+    },
+    "@nestjs/cli": {
+      "webpack": "^5.114.2"
+    },
+    "axios": "$axios",
+    "lodash": "^4.18.1",
+    "tmp": "^0.2.7",
+    "uuid": "^11.1.1"
   }
 }
