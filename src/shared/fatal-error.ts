@@ -5,12 +5,7 @@ import {
   stackOf,
 } from './structured-log';
 
-/**
- * Logs an error nothing caught, then exits as Node would have.
- *
- * Node's own crash output prints the whole error object, request config included.
- * This writes one structured line with only the fields describeError() allows.
- */
+// Node's default crash output prints the whole error object, request config included.
 export function logFatalAndExit(error: unknown): void {
   const { name, message } = describeError(error);
   logStructured(
@@ -26,7 +21,6 @@ export function logFatalAndExit(error: unknown): void {
   process.exit(1);
 }
 
-/** An unhandled promise rejection reaches this handler too: Node raises it as an uncaught exception. */
 export function installFatalErrorLogging(): void {
   process.on('uncaughtException', logFatalAndExit);
 }
